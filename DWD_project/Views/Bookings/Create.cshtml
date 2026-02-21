@@ -1,0 +1,76 @@
+﻿@model DWD_project.Models.Booking
+
+@{
+    ViewData["Title"] = "Confirm Your Booking";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Finalize Booking</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Member Email</label>
+                        <input class="form-control bg-light" value="@ViewBag.MemberEmail" readonly />
+                        <input type="hidden" asp-for="MemberID" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Event</label>
+                        <input class="form-control bg-light" value="@ViewBag.EventName" readonly />
+                        <input type="hidden" asp-for="EventID" />
+                        <input type="hidden" id="basePrice" value="@ViewBag.EventPrice" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="BookingDate" class="form-label fw-bold"></label>
+                        <input asp-for="BookingDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NumberOfTickets" class="form-label fw-bold"></label>
+                        <input asp-for="NumberOfTickets" id="ticketCount" class="form-control" min="1" value="1" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="SeatType" class="form-label fw-bold">Seat Type (Optional)</label>
+                        <input asp-for="SeatType" class="form-control" placeholder="e.g. Aisle, Front Row" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TotalPrice" class="form-label fw-bold">Total Price (£)</label>
+                        <input asp-for="TotalPrice" id="totalPrice" class="form-control bg-warning fw-bold" readonly />
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5">Confirm Booking</button>
+                    <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Automatic Price Calculation
+        const ticketInput = document.getElementById('ticketCount');
+        const priceInput = document.getElementById('totalPrice');
+        const basePrice = parseFloat(document.getElementById('basePrice').value);
+
+        function calculate() {
+            const count = parseInt(ticketInput.value) || 0;
+            priceInput.value = (count * basePrice).toFixed(2);
+        }
+
+        ticketInput.addEventListener('input', calculate);
+        window.onload = calculate; // Calculate initial price on load
+    </script>
+}

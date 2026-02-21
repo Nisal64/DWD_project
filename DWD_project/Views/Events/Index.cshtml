@@ -1,0 +1,63 @@
+﻿@model IEnumerable<DWD_project.Models.Event>
+
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="p-5 mb-4 bg-primary text-white rounded-3 shadow">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-4 fw-bold">Metropolitan Cultural Council</h1>
+        <p class="fs-4">Discover and book exciting local events in your community.</p>
+        <div class="mt-4">
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg px-4 me-sm-3 fw-bold">Register as Member</a>
+            <a asp-controller="GuestDashboard" asp-action="Index" class="btn btn-outline-light btn-lg px-4">Continue as Guest</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Upcoming Events</h2>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-info text-dark">@item.Category</span>
+                            <span class="text-primary fw-bold">£@item.TicketPrice</span>
+                        </div>
+                        <h5 class="card-title fw-bold">@item.Name</h5>
+                        <p class="card-text text-muted small">@item.Description</p>
+                        <hr />
+                        <div class="d-flex align-items-center text-muted small mb-2">
+                            <i class="bi bi-calendar-event me-2"></i>
+                            <span>@item.StartDate.ToString("MMM dd, yyyy") at @item.StartDate.ToString("HH:mm")</span>
+                        </div>
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            <span>@item.Venue</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary w-100">Login to Book</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    }
+
+    .transition {
+        transition: all 0.3s ease-in-out;
+    }
+</style>

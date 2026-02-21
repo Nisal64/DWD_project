@@ -1,0 +1,59 @@
+﻿@model DWD_project.Models.Review
+
+@{
+    ViewData["Title"] = "Submit Event Review";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white p-4">
+                    <h2 class="mb-0">Share Your Experience</h2>
+                    <p class="mb-0">Tell us what you thought about <strong>@ViewBag.EventName</strong></p>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="EventID" />
+                        <input type="hidden" asp-for="MemberID" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Logged in as</label>
+                            <input class="form-control bg-light" value="@ViewBag.MemberEmail" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Rating" class="form-label fw-bold">Rating (1 to 5 Stars)</label>
+                            <select asp-for="Rating" class="form-select border-primary">
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Good</option>
+                                <option value="3">3 - Average</option>
+                                <option value="2">2 - Poor</option>
+                                <option value="1">1 - Terrible</option>
+                            </select>
+                            <span asp-validation-for="Rating" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Comment" class="form-label fw-bold">Your Comments</label>
+                            <textarea asp-for="Comment" class="form-control" rows="4" placeholder="What did you enjoy the most?"></textarea>
+                            <span asp-validation-for="Comment" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReviewDate" class="form-label fw-bold">Review Date</label>
+                            <input asp-for="ReviewDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" readonly />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-info btn-lg text-white">Submit Feedback</button>
+                            <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-secondary">Back to Dashboard</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

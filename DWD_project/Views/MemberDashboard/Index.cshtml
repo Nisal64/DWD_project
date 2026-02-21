@@ -1,0 +1,123 @@
+﻿@model DWD_project.Models.EventSearchViewModel
+
+@if (Model.Member != null)
+{
+    <div class="alert alert-info">
+        <h2>Welcome, @Model.Member.FirstName!</h2>
+    </div>
+}
+@{
+    ViewData["Title"] = "Member Dashboard";
+}
+
+<h1 class="mt-4">Browse & Search Events</h1>
+
+<div class="card bg-light p-3 mb-4">
+    <form asp-controller="MemberDashboard" asp-action="Index" method="get">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Category</label>
+                <select name="eventCategory" asp-items="ViewBag.EventCategory" class="form-select">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Venue / Location</label>
+                <input type="text" name="searchString" value="@ViewBag.CurrentFilter" class="form-control" placeholder="Search location..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Date</label>
+                <input type="date" name="searchDate" value="@ViewBag.CurrentDate" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Max Price</label>
+                <input type="number" name="maxPrice" value="@ViewBag.CurrentPrice" class="form-control" placeholder="Budget..." />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Filter Results</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<div class="table-responsive">
+    <table class="table table-hover mt-3 align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Event Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Venue</th>
+                <th>Price</th>
+                <th>Tickets Left</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Events!)
+            {
+                <tr>
+                    <td><strong>@Html.DisplayFor(modelItem => item.Name)</strong></td>
+                    <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Category)</td>
+                    <td>@item.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@(item.EndDate != null ? item.EndDate.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</td>
+                    <td>@Html.DisplayFor(modelItem => item.Venue)</td>
+                    <td>£@Html.DisplayFor(modelItem => item.TicketPrice)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TotalTickets)</td>
+                    <td class="text-end">
+                    <td class="text-end">
+                        <a asp-controller="Bookings"
+                           asp-action="Create"
+                           asp-route-eventId="@item.EventID"
+                           asp-route-memberId="@Model.Member.MemberID"
+                           class="btn btn-sm btn-success">Book Tickets</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<hr class="my-5" />
+
+<h2 class="text-primary">My Booked Events</h2>
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-secondary">
+            <tr>
+                <th>Event Name</th>
+                <th>Booking Date</th>
+                <th>Tickets</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.MyBookings != null && Model.MyBookings.Any())
+            {
+                foreach (var booking in Model.MyBookings)
+                {
+                    <tr>
+                        <td><strong>@booking.Event?.Name</strong></td>
+                        <td>@booking.BookingDate.ToShortDateString()</td>
+                        <td>@booking.NumberOfTickets</td>
+                        <td>
+                            <a asp-controller="Reviews"
+                               asp-action="Create"
+                               asp-route-eventId="@booking.EventID"
+                               class="btn btn-sm btn-outline-primary">Submit Review</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted">You haven't booked any events yet.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

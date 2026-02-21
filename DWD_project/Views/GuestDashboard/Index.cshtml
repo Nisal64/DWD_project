@@ -1,0 +1,88 @@
+﻿@model DWD_project.Models.EventSearchViewModel
+
+@{
+    ViewData["Title"] = "Guest Dashboard";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Our Community</h1>
+        <p class="col-md-8 fs-4">Browse our upcoming events below. To book tickets and see full details, please join us!</p>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg shadow-sm">Become a Member Today</a>
+    </div>
+</div>
+
+<h3>Explore Events</h3>
+<div class="card p-3 mb-4">
+    <form asp-action="Index" method="get" class="row g-3">
+        <div class="col-md-4">
+            <select name="eventCategory" asp-items="Model.Categories" class="form-select">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="searchString" placeholder="Search by Venue..." class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-dark w-100">Search</button>
+        </div>
+    </form>
+</div>
+
+<table class="table align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Event</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Availability</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Events!)
+        {
+            <tr>
+                <td><strong>@item.Name</strong></td>
+                <td>@item.Category</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.Venue</td>
+                <td>
+                    @if (item.TotalTickets > 0)
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Full</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr class="my-5" />
+
+<h3>What Members Are Saying</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var review in (List<DWD_project.Models.Review>)ViewBag.RecentReviews)
+    {
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@review.Event?.Name</h5>
+                    <h6 class="text-warning">@("★" + review.Rating)</h6>
+                    <p class="card-text">"@review.Comment"</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mt-5 p-4 border rounded text-center">
+    <h4>Have a Question?</h4>
+    <p>Not sure about an event or membership? Send us an inquiry.</p>
+    <a asp-controller="Inquiries" asp-action="Create" class="btn btn-outline-info">Send Inquiry</a>
+</div>
